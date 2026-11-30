@@ -73,17 +73,34 @@ if (!integrationEnabled) {
     })
 
     test("executes acquisition, inscription, SIV, receipt, maintenance, insurance, depreciation, survey, dual approval, disposal and verification against PostgreSQL", async () => {
-      const createdSrv = await request(app).post("/api/srv").set("Authorization", auth("storeCreator")).send({
+      const validSrvBody = {
         departmentId: department.id,
         vendorName: "Integration Supplier",
         receivedDate: "2026-11-18",
         lineItems: [{ description: "Integration Workstation", quantity: 1, unitCost: 1200000, assetCategoryId: category.id, assetType: "Movable", usefulLifeYears: 5, isDepreciable: true }],
+      }
+      await request(app).post("/api/srv").set("Authorization", auth("auditor")).send(validSrvBody).expect(403)
+      await request(app).post("/api/srv").set("Authorization", auth("storeCreator")).send({ ...validSrvBody, departmentId: undefined }).expect(400)
+      await request(app).post("/api/srv").set("Authorization", auth("storeCreator")).send({
+        ...validSrvBody,
+        lineItems: [{ ...validSrvBody.lineItems[0], quantity: 0 }],
+      }).expect(400)
+
+      const createdSrv = await request(app).post("/api/srv").set("Authorization", auth("storeCreator")).send({
+        ...validSrvBody,
       }).expect(201)
       srv = createdSrv.body.data
+      expect(srv.status).toBe("DRAFT")
+      await request(app).get(`/api/srv/${srv.id}`).set("Authorization", auth("storeCreator")).expect(200)
+      const draftList = await request(app).get("/api/srv?page=1&pageSize=100").set("Authorization", auth("storeCreator")).expect(200)
+      expect(draftList.body.data.items.some((entry) => entry.id === srv.id && entry.status === "DRAFT")).toBe(true)
+      const editedSrv = await request(app).patch(`/api/srv/${srv.id}`).set("Authorization", auth("storeCreator")).send({ vendorName: "Updated Integration Supplier" }).expect(200)
+      expect(editedSrv.body.data.vendorName).toBe("Updated Integration Supplier")
 
       await request(app).post(`/api/srv/${srv.id}/approve`).set("Authorization", auth("storeCreator")).expect(403)
       const approvedSrv = await request(app).post(`/api/srv/${srv.id}/approve`).set("Authorization", auth("storeApprover")).expect(200)
       expect(approvedSrv.body.data.status).toBe("APPROVED")
+      await request(app).patch(`/api/srv/${srv.id}`).set("Authorization", auth("storeCreator")).send({ vendorName: "Must remain locked" }).expect(409)
       asset = approvedSrv.body.data.assets[0]
       expect(asset.status).toBe("PENDING_INSCRIPTION")
       expect(asset.painCode).toMatch(/^FUNAAB-ITEST-ITCAT-2026-\d{5}$/)

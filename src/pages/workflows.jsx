@@ -44,6 +44,19 @@ const money = (value) =>
     maximumFractionDigits: 0,
   }).format(value)
 
+function showSrvError(error) {
+  if (error.status === 400 && Array.isArray(error.details) && error.details.length) {
+    const messages = error.details
+      .map(({ field, message }) => [field, message].filter(Boolean).join(": "))
+      .filter(Boolean)
+    if (messages.length) {
+      toast.error(messages.join("; "))
+      return
+    }
+  }
+  toast.error(error.message)
+}
+
 function Header({ eyebrow, title, description, action }) {
   return (
     <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
@@ -157,7 +170,7 @@ export function IntakeSrvPage() {
       await uamsService.approveSRV(record.id)
       await Promise.all([refresh(), refreshAssets()])
       toast.success(`${record.number} approved and locked; assets were registered with PAIN`)
-    } catch (error) { toast.error(error.message) }
+    } catch (error) { showSrvError(error) }
   }
   return (
     <div className="space-y-6">
@@ -303,7 +316,7 @@ export function IntakeSrvPage() {
               setOpen(false)
               setEditing(null)
               toast.success(editing ? "Draft SRV updated" : "Draft SRV created")
-            } catch (error) { toast.error(error.message) }
+            } catch (error) { showSrvError(error) }
           }}
         >
           {[
@@ -320,7 +333,7 @@ export function IntakeSrvPage() {
               <Input
                 name={name}
                 type={type}
-                required
+                required={!(["po", "invoice"].includes(name))}
                 min={type === "number" ? (name === "cost" ? 0 : 1) : undefined}
                 step={name === "cost" ? "0.01" : undefined}
                 defaultValue={

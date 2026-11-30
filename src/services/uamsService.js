@@ -1,3 +1,5 @@
+import { mapApiUser } from "./userMapper.js"
+
 const API_BASE = (
   import.meta.env.VITE_UAMS_API_URL ||
   (import.meta.env.DEV ? "http://localhost:4000/api" : "")
@@ -42,24 +44,7 @@ const getData = async (path) => (await apiRequest(path)).data
 const send = async (path, method, body) => (await apiRequest(path, { method, body })).data
 
 const dateValue = (value) => value ? String(value).slice(0, 10) : ""
-export function mapApiUser(user) {
-  const roleKey = user.roles?.[0]?.name
-  return {
-    ...user,
-    name: user.fullName,
-    initials: (user.fullName || "UAMS")
-      .split(/\s+/)
-      .map((part) => part[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase(),
-    roleKey,
-    role: user.roles?.map((role) => role.displayName || role.name).join(", ") || "User",
-    departmentName: user.department?.name || "Unassigned",
-    departmentCode: user.department?.code || "",
-    department: user.department?.name || "Unassigned",
-  }
-}
+export { mapApiUser }
 
 export function mapApiAsset(asset) {
   return {
