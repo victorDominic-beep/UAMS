@@ -14,7 +14,7 @@ router.get("/", requirePermissions("assets.read"), (req, res, next) => {
   if (!result.success) return next(new HttpError(400, "Invalid insurance query", result.error.issues))
   return Promise.resolve(service.listPolicies(result.data)).then((data) => res.status(200).json({ success: true, data })).catch(next)
 })
-router.post("/", requireRoles("WORKS_INSPECTION_OFFICER"), requirePermissions("insurance.track"), validateBody(createInsuranceSchema), run((req) => service.createPolicy(req.body, req.user, req.ip), 201))
+router.post("/", requireRoles("WORKS_INSPECTION_OFFICER", "BURSARY_ASSET_ACCOUNTANT"), requirePermissions("insurance.track"), validateBody(createInsuranceSchema), run((req) => service.createPolicy(req.body, req.user, req.ip), 201))
 router.get("/:id", requirePermissions("assets.read"), run((req) => service.getPolicy(req.params.id)))
-router.patch("/:id", requireRoles("WORKS_INSPECTION_OFFICER"), requirePermissions("insurance.track"), validateBody(updateInsuranceSchema), run((req) => service.updatePolicy(req.params.id, req.body, req.user, req.ip)))
+router.patch("/:id", requireRoles("WORKS_INSPECTION_OFFICER", "BURSARY_ASSET_ACCOUNTANT"), requirePermissions("insurance.track"), validateBody(updateInsuranceSchema), run((req) => service.updatePolicy(req.params.id, req.body, req.user, req.ip)))
 module.exports = router

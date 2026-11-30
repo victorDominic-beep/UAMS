@@ -20,10 +20,10 @@ The assigned Departmental Custodian lists approved SIVs pending receipt and conf
 
 ## Roles and audit
 
-Store Officers create SIVs and a different Store Officer approves. Works Inspection Officers confirm inscription. Departmental Custodians view their department's incoming SIVs and confirm receipt. Existing permission middleware restricts those operations; system administrators have no operational permissions. Audit events use the Phase 4 hash-chained service for inscription, SIV creation/approval, receipt, asset transitions, custody creation and denied role attempts.
+Store Officers create SIVs and a different Store Officer approves. Works Inspection Officers confirm inscription. Departmental Custodians view their department's incoming SIVs and confirm receipt. Permission middleware restricts those operations; system administrators have read-only asset lookup but no operational asset-write permissions. Audit events use the Phase 4 hash-chained service for inscription, SIV creation/approval, receipt, asset transitions, custody creation and denied role attempts.
 
 ## Data integrity and limitations
 
 SIV numbers use the existing `IdentifierCounter`, a transaction advisory lock for first-row/year serialization, a row lock on existing counters and the database unique constraint on voucher number. The schema's unique `assetId` prevents duplicate SIVs. Asset and SIV rows are locked during their state-sensitive transactions. No migration was needed because the existing schema already contains the required fields and constraints. Audit records are written through the existing post-transaction audit service, whose existing implementation treats audit failures as best effort.
 
-No drawn signature, physical scanner or printer is integrated. The sign-off is authenticated digital attribution. The referenced UAMS System Design Document was not present in this workspace; approval permissions follow the existing Phase 3/role implementation and the supplied Phase 6 instructions. Destructive concurrency and rollback integration tests require a configured isolated PostgreSQL database.
+No drawn signature, physical scanner or printer is integrated. The sign-off is authenticated digital attribution. These role boundaries and state transitions are aligned with sections 4, 5, 7, 8, 9 and 10 of UAMS System Design Document v1.0 (November 2026). Destructive concurrency and rollback integration tests require a configured isolated PostgreSQL database.

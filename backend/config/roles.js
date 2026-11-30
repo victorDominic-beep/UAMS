@@ -4,6 +4,7 @@ const OFFICIAL_ROLES = Object.freeze({
     displayName: "Store Officer",
     permissions: [
       "assets.read",
+      "srv.read",
       "intake.record",
       "srv.create",
       "srv.edit",
@@ -18,10 +19,12 @@ const OFFICIAL_ROLES = Object.freeze({
     displayName: "Bursary Asset Accountant",
     permissions: [
       "assets.read",
+      "srv.read",
       "depreciation.configure",
       "depreciation.run",
       "invoice.reconcile",
       "auction.proceeds.record",
+      "insurance.track",
     ],
   },
   WORKS_INSPECTION_OFFICER: {
@@ -62,6 +65,7 @@ const OFFICIAL_ROLES = Object.freeze({
     displayName: "Internal Auditor",
     permissions: [
       "assets.read",
+      "srv.read",
       "audit.read",
       "verification.record",
       "custody.read",
@@ -88,6 +92,7 @@ const OFFICIAL_ROLES = Object.freeze({
     name: "SYSTEM_ADMINISTRATOR",
     displayName: "System Administrator",
     permissions: [
+      "assets.read",
       "users.manage",
       "roles.manage",
       "access.manage",

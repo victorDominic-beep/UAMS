@@ -11,7 +11,7 @@ router.use(authenticate)
 
 router.post("/", requirePermissions("srv.create"), validateBody(createSrvSchema), controller.create)
 
-router.get("/", (req, res, next) => {
+router.get("/", requirePermissions("assets.read", "srv.read"), (req, res, next) => {
   const result = listSrvSchema.safeParse(req.query)
   if (!result.success) {
     const HttpError = require("../../../utils/httpError")
@@ -21,7 +21,7 @@ router.get("/", (req, res, next) => {
   controller.list(req, res, next)
 })
 
-router.get("/:id", requirePermissions("assets.read"), controller.getById)
+router.get("/:id", requirePermissions("assets.read", "srv.read"), controller.getById)
 router.patch("/:id", requirePermissions("srv.edit"), validateBody(updateSrvSchema), controller.update)
 router.post("/:id/submit", requirePermissions("srv.create"), controller.submit)
 router.post("/:id/approve", requirePermissions("srv.approve"), controller.approve)

@@ -113,6 +113,7 @@ if (!integrationEnabled) {
 
       const policyResponse = await request(app).post("/api/insurance").set("Authorization", auth("works")).send({ policyNumber: "ITEST-POLICY-1", assetId: asset.id, underwriter: "Test Underwriter", coverageScope: "Equipment", coverageAmount: 1500000, effectiveDate: "2026-01-01", expiryDate: "2027-01-01" }).expect(201)
       policy = policyResponse.body.data
+      await request(app).post("/api/insurance").set("Authorization", auth("accountant")).send({ policyNumber: "ITEST-POLICY-2", assetId: asset.id, underwriter: "Test Underwriter", coverageScope: "Equipment", coverageAmount: 1500000, effectiveDate: "2026-01-01", expiryDate: "2027-01-01" }).expect(201)
       await request(app).get("/api/insurance?status=active").set("Authorization", auth("accountant")).expect(200)
 
       const flagged = await request(app).post("/api/capital-additions").set("Authorization", auth("bursar1")).send({ assetId: asset.id, amount: 12000, description: "Capacity upgrade" }).expect(201)
@@ -144,7 +145,7 @@ if (!integrationEnabled) {
       expect(Number(disposal.body.data.gainOrLoss)).toBe(900 - Number(disposal.body.data.netBookValue))
       expect((await prisma.asset.findUnique({ where: { id: asset.id } })).status).toBe("DISPOSED")
       expect(await prisma.maintenanceRecord.count({ where: { assetId: asset.id } })).toBe(1)
-      expect(await prisma.insurancePolicy.count({ where: { id: policy.id } })).toBe(1)
+      expect(await prisma.insurancePolicy.count({ where: { assetId: asset.id } })).toBe(2)
       expect(await prisma.custodyTransfer.count({ where: { assetId: asset.id } })).toBe(1)
       const auditVerification = await verifyAuditChain()
       expect(auditVerification).toEqual(expect.objectContaining({ valid: true }))
@@ -197,7 +198,7 @@ if (!integrationEnabled) {
         auditor: "INTERNAL_AUDITOR",
         admin: "SYSTEM_ADMINISTRATOR",
       })) {
-        const assetsStatus = roleName === "SYSTEM_ADMINISTRATOR" ? 403 : 200
+        const assetsStatus = 200
         const usersStatus = roleName === "SYSTEM_ADMINISTRATOR" ? 200 : 403
         const auditStatus = ["INTERNAL_AUDITOR", "BURSAR", "VICE_CHANCELLOR"].includes(roleName) ? 200 : 403
         await request(app).get("/api/assets?page=1&pageSize=1").set("Authorization", auth(key)).expect(assetsStatus)

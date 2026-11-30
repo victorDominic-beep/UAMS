@@ -19,11 +19,14 @@ export const ROLE_DEFINITIONS = {
     navigation: [
       "dashboard",
       "assets",
+      "intake",
       "insurance",
       "depreciation",
+      "reconciliation",
       "survey",
     ],
     actions: [
+      "insurance.track",
       "depreciation.configure",
       "depreciation.run",
       "auction.proceeds",
@@ -80,7 +83,6 @@ export const ROLE_DEFINITIONS = {
       "maintenance",
       "insurance",
       "depreciation",
-      "reconciliation",
       "survey",
       "verification",
       "audit",
@@ -107,7 +109,7 @@ export const ROLE_DEFINITIONS = {
   SYSTEM_ADMINISTRATOR: {
     label: "System Administrator",
     department: "ICT Directorate",
-    navigation: ["dashboard", "admin"],
+    navigation: ["dashboard", "admin", "assets"],
     actions: ["users.manage", "roles.assign", "access.manage"],
   },
 }
