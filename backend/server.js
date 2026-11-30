@@ -12,6 +12,7 @@ try {
 process.env.PORT = String(env.PORT)
 process.env.NODE_ENV = env.NODE_ENV
 process.env.FRONTEND_URL = env.FRONTEND_URL
+process.env.JWT_EXPIRES_IN = env.JWT_EXPIRES_IN
 
 const prisma = require("./config/prisma")
 const app = require("./app")
