@@ -20,6 +20,10 @@ const { notFound, errorHandler } = require("./middleware/errorHandler")
 
 const app = express()
 
+// Render terminates requests at one reverse proxy before forwarding to this app.
+// Trust only that hop so req.ip (and express-rate-limit) resolve the client IP.
+app.set("trust proxy", 1)
+
 app.disable("x-powered-by")
 app.use(helmet())
 app.use(
