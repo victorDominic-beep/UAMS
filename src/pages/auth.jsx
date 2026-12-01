@@ -20,18 +20,16 @@ import { uamsService } from "../services/uamsService"
 function AuthShell({ children, heading, description }) {
   const reduceMotion = useReducedMotion()
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#071b3e] text-white lg:grid lg:grid-cols-[minmax(390px,.94fr)_minmax(480px,1.06fr)]">
-      <section className="auth-form-panel relative z-10 flex min-h-screen flex-col px-6 py-7 sm:px-10 lg:px-12 xl:px-[clamp(4rem,8vw,8rem)]" style={{ "--foreground": "#f8fafc", "--muted-foreground": "#b5c9e9", "--border": "#31558a", "--input": "#31558a" }}>
-        <div className="absolute inset-0 pointer-events-none lg:hidden">
-          <div className="absolute -right-24 -top-28 size-72 rounded-full bg-blue-700/15 blur-3xl" />
-        </div>
-        <Link to="/" className="relative z-10 inline-flex w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
-          <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.07] text-blue-300">
+    <div className="min-h-screen bg-[#0D1C57] p-2 text-[#14213c] sm:p-4 lg:p-6">
+      <div className="mx-auto grid min-h-[calc(100vh-1rem)] max-w-[1500px] overflow-hidden rounded-xl bg-white shadow-2xl sm:min-h-[calc(100vh-2rem)] sm:rounded-[28px] lg:min-h-[calc(100vh-3rem)] lg:grid-cols-[minmax(390px,.92fr)_minmax(480px,1.08fr)]">
+      <section className="auth-light-panel relative z-10 flex min-h-[calc(100vh-1rem)] flex-col px-6 py-7 sm:min-h-[calc(100vh-2rem)] sm:px-10 lg:min-h-[calc(100vh-3rem)] lg:px-12 xl:px-[clamp(4rem,8vw,8rem)]">
+        <Link to="/" className="inline-flex w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F43B0]">
+          <span className="grid size-10 place-items-center rounded-md bg-[#0D1C57] text-white">
             <PackageCheck className="size-5" />
           </span>
           <span>
-            <span className="block text-sm font-semibold tracking-wide">FUNAAB UAMS</span>
-            <span className="block text-[10px] text-slate-400">University Asset Management System</span>
+            <span className="block text-sm font-semibold tracking-wide text-[#0D1C57]">FUNAAB UAMS</span>
+            <span className="block text-[10px] text-slate-500">University Asset Management System</span>
           </span>
         </Link>
 
@@ -42,83 +40,49 @@ function AuthShell({ children, heading, description }) {
           transition={{ duration: 0.38, ease: easeOut }}
         >
           <div className="mb-8">
-            <div className="text-[11px] font-semibold uppercase tracking-[.18em] text-blue-400">Secure institutional access</div>
-            <h1 className="mt-3 text-[2rem] font-semibold leading-tight tracking-tight text-white sm:text-[2.15rem]">{heading}</h1>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">{description}</p>
+            <div className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#0F43B0]">Secure institutional access</div>
+            <h1 className="mt-3 text-[2rem] font-semibold leading-tight tracking-tight text-[#0D1C57] sm:text-[2.15rem]">{heading}</h1>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">{description}</p>
           </div>
           {children}
         </motion.div>
 
-        <div className="relative flex items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between gap-4 text-[11px] text-slate-500">
           <span>Federal University of Agriculture, Abeokuta</span>
-          <span className="hidden items-center gap-1.5 sm:inline-flex"><ShieldCheck className="size-3.5 text-emerald-400" /> Authorized access</span>
+          <span className="hidden items-center gap-1.5 sm:inline-flex"><ShieldCheck className="size-3.5 text-[#0F43B0]" /> Authorized access</span>
         </div>
       </section>
 
-      <aside className="pointer-events-none absolute inset-0 z-0 min-h-screen p-0 lg:pointer-events-auto lg:relative lg:col-start-2 lg:flex lg:p-6">
+      <aside className="hidden min-h-[calc(100vh-3rem)] p-5 lg:col-start-2 lg:flex">
         <motion.div
-          className="auth-blue-panel relative isolate flex min-h-screen flex-1 flex-col overflow-hidden lg:min-h-[calc(100vh-3rem)] lg:rounded-[28px] lg:border lg:border-blue-200/25"
+          className="auth-blue-panel relative flex min-h-[calc(100vh-5.5rem)] flex-1 flex-col overflow-hidden rounded-t-[42%] bg-[#0D1C57] px-8 pb-10 pt-20 text-white xl:px-12"
           initial={reduceMotion ? false : { opacity: 0, scale: .985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: .55, ease: easeOut }}
         >
-          <div className="auth-blue-dots absolute inset-0 -z-10 opacity-45" />
-          <div className="absolute -left-28 top-12 -z-10 size-96 rounded-full bg-cyan-300/15 blur-[90px]" />
-          <div className="absolute -right-20 top-1/3 -z-10 size-80 rounded-full bg-sky-200/15 blur-[100px]" />
-          <div className="absolute bottom-0 left-1/4 -z-10 size-80 rounded-full bg-indigo-950/40 blur-[90px]" />
-
-          <div className="relative flex flex-1 items-center justify-center overflow-hidden" aria-hidden="true">
-            <motion.svg
-              viewBox="0 0 800 700"
-              className="absolute h-[92%] w-[112%] max-w-none"
-              fill="none"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: .7, delay: .12, ease: easeOut }}
-            >
-              <defs>
-                <linearGradient id="uams-ribbon" x1="110" y1="120" x2="690" y2="565" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#81F5FF" />
-                  <stop offset=".2" stopColor="#F9A8FF" />
-                  <stop offset=".38" stopColor="#625BFF" />
-                  <stop offset=".6" stopColor="#12D9F2" />
-                  <stop offset=".78" stopColor="#FF83D1" />
-                  <stop offset="1" stopColor="#F4F8FF" />
-                </linearGradient>
-                <linearGradient id="uams-ribbon-shade" x1="200" y1="90" x2="600" y2="580" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#1529C8" />
-                  <stop offset=".42" stopColor="#416BFF" />
-                  <stop offset=".72" stopColor="#111D96" />
-                  <stop offset="1" stopColor="#32E6F1" />
-                </linearGradient>
-                <filter id="uams-glow" x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
-                  <feGaussianBlur stdDeviation="14" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
-              <path d="M-90 275C37 281 99 203 136 119C164 56 221 45 255 92C297 151 264 216 222 275C174 341 181 385 236 408" stroke="#071B9F" strokeOpacity=".48" strokeWidth="94" strokeLinecap="round" />
-              <path d="M-90 275C37 281 99 203 136 119C164 56 221 45 255 92C297 151 264 216 222 275C174 341 181 385 236 408" stroke="url(#uams-ribbon)" strokeWidth="70" strokeLinecap="round" filter="url(#uams-glow)" />
-              <path d="M-90 253C37 259 96 184 132 105C156 52 202 49 228 91" stroke="#FFFFFF" strokeOpacity=".8" strokeWidth="5" strokeLinecap="round" />
-              <path d="M277 371C317 227 453 120 585 137C703 153 769 245 739 337C715 409 643 451 566 426C491 402 486 329 535 286C579 248 645 251 706 291" stroke="#091AAB" strokeOpacity=".5" strokeWidth="112" strokeLinecap="round" />
-              <path d="M277 371C317 227 453 120 585 137C703 153 769 245 739 337C715 409 643 451 566 426C491 402 486 329 535 286C579 248 645 251 706 291" stroke="url(#uams-ribbon-shade)" strokeWidth="86" strokeLinecap="round" />
-              <path d="M304 335C349 225 459 157 565 163C644 167 694 212 703 268" stroke="url(#uams-ribbon)" strokeWidth="18" strokeLinecap="round" />
-              <path d="M308 330C353 231 457 169 558 171" stroke="#F9FDFF" strokeOpacity=".85" strokeWidth="5" strokeLinecap="round" />
-              <path d="M535 286C579 248 645 251 706 291" stroke="#FFFFFF" strokeOpacity=".8" strokeWidth="6" strokeLinecap="round" />
-            </motion.svg>
+          <div className="absolute right-8 top-12 grid grid-cols-6 gap-3 opacity-50" aria-hidden="true">
+            {Array.from({ length: 24 }, (_, index) => <span key={index} className="size-1 rounded-full bg-[#a8b9eb]" />)}
           </div>
-
-          <div className="relative mx-8 mb-8 mt-auto hidden items-end justify-between gap-6 text-white lg:flex xl:mx-10 xl:mb-10">
-            <div className="max-w-md">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-sm"><PackageCheck className="size-5" /></span>
-                <span className="text-xl font-semibold tracking-tight">FUNAAB UAMS</span>
-              </div>
-              <p className="mt-4 text-sm leading-6 text-blue-50/90">One trusted record for every university asset, from receipt and custody to maintenance and audit.</p>
+          <div className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center">
+            <div className="mb-5 flex items-center gap-3 text-sm font-semibold tracking-wide">
+              <span className="grid size-9 place-items-center rounded bg-white text-[#0D1C57]"><PackageCheck className="size-5" /></span>
+              FUNAAB UAMS <span className="ml-auto text-[10px] font-medium tracking-[.14em] text-white/70">ASSET REGISTER</span>
             </div>
-            <span className="hidden rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/80 xl:inline-flex">INSTITUTIONAL ASSET CONTROL</span>
+            <div className="overflow-hidden rounded-md border border-[#dbe3ef] bg-white text-[#14213c] shadow-[0_18px_45px_rgba(0,0,0,.18)]">
+              <div className="flex items-center justify-between border-b border-[#dbe3ef] px-5 py-4">
+                <div><p className="text-[10px] font-semibold uppercase tracking-[.13em] text-[#5d6c82]">Stores / Overview</p><h2 className="mt-1 text-lg font-semibold text-[#0D1C57]">Asset workspace</h2></div>
+                <span className="border border-[#dbe3ef] px-2.5 py-1 text-[10px] font-medium text-[#0F43B0]">2026</span>
+              </div>
+              <div className="grid grid-cols-3 gap-3 bg-[#f5f7fb] p-4">
+                {[["Registered assets", "5,282"], ["In service", "4,731"], ["Audit coverage", "100%"]].map(([label, value]) => <div key={label} className="border border-[#dce3ec] bg-white p-3"><p className="text-[10px] text-[#5d6c82]">{label}</p><p className="mt-2 text-xl font-semibold text-[#0D1C57]">{value}</p></div>)}
+              </div>
+              <div className="p-4"><p className="mb-3 text-xs font-semibold text-[#243a5a]">Asset lifecycle</p><div className="flex items-center gap-1">{["SRV", "PAIN", "TAG", "SIV", "SERVICE"].map((stage, index) => <div key={stage} className="min-w-0 flex-1"><div className={`h-1 ${index < 4 ? "bg-[#0F43B0]" : "bg-[#d9e1ec]"}`} /><p className="mt-2 truncate text-center text-[9px] text-[#5d6c82]">{stage}</p></div>)}</div></div>
+            </div>
+            <p className="mt-6 max-w-md text-sm leading-6 text-white/80">One trusted record for every university asset, from receipt and custody to maintenance and audit.</p>
           </div>
         </motion.div>
       </aside>
+      </div>
     </div>
   )
 }
@@ -160,7 +124,7 @@ export function LoginPage() {
         transition={{ duration: 0.35, delay: 0.22, ease: easeOut }}
       >
         <div>
-          <Label htmlFor="email" className="text-xs font-semibold text-slate-200">
+          <Label htmlFor="email" className="text-xs font-semibold text-slate-700">
             Institutional email or staff number
           </Label>
           <Input
@@ -171,18 +135,18 @@ export function LoginPage() {
             autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-11 border-[#30394a] bg-[#171e2c] text-white shadow-sm placeholder:text-slate-500 focus:border-blue-400 focus:ring-blue-400/20"
+            className="h-11 border-[#cbd5e1] bg-white text-[#14213c] shadow-sm placeholder:text-slate-400 focus:border-[#0F43B0] focus:ring-[#0F43B0]/20"
             required
           />
         </div>
         <div>
           <div className="flex justify-between">
-            <Label htmlFor="password" className="text-xs font-semibold text-slate-200">
+            <Label htmlFor="password" className="text-xs font-semibold text-slate-700">
               Password
             </Label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-blue-300 hover:text-blue-200 hover:underline"
+              className="text-xs font-medium text-[#0F43B0] hover:text-[#0D1C57] hover:underline"
             >
               Forgot password?
             </Link>
@@ -196,13 +160,13 @@ export function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 border-[#30394a] bg-[#171e2c] pr-10 text-white shadow-sm placeholder:text-slate-500 focus:border-blue-400 focus:ring-blue-400/20"
+              className="h-11 border-[#cbd5e1] bg-white pr-10 text-[#14213c] shadow-sm placeholder:text-slate-400 focus:border-[#0F43B0] focus:ring-[#0F43B0]/20"
               required
             />
             <button
               type="button"
               onClick={() => setShow(!show)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0D1C57]"
               aria-label={show ? "Hide password" : "Show password"}
               aria-pressed={show}
             >
@@ -236,7 +200,7 @@ export function LoginPage() {
           )}
         </AnimatePresence>
         <Button
-          className="h-11 w-full rounded-full bg-gradient-to-r from-[#39a0ff] via-[#1478ff] to-[#0754df] text-white shadow-lg shadow-blue-950/40 hover:brightness-110"
+          className="h-11 w-full rounded-full bg-[#0F43B0] text-white shadow-sm transition-colors hover:bg-[#0D1C57]"
           disabled={stage !== "idle"}
         >
           {stage === "signing" ? (
@@ -262,10 +226,10 @@ export function ForgotPasswordPage() {
       heading="Reset your password"
       description="Self-service password reset is not enabled for this backend."
     >
-      <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 text-sm leading-6 text-slate-300">Contact your UAMS System Administrator to restore access. This application does not send password reset email or recovery tokens.</div>
+      <div className="rounded-md border border-slate-200 bg-slate-50 p-5 text-sm leading-6 text-slate-600">Contact your UAMS System Administrator to restore access. This application does not send password reset email or recovery tokens.</div>
       <Link
         to="/login"
-        className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-blue-300 hover:text-blue-200"
+        className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-[#0F43B0] hover:text-[#0D1C57]"
       >
         <ArrowLeft className="size-4" /> Back to sign in
       </Link>
@@ -295,9 +259,9 @@ export function ResetPasswordPage() {
       description="Sign in and provide your current password to update your account."
     >
       <form onSubmit={submit} className="space-y-5">
-        <div><Label htmlFor="current-password" className="text-xs font-semibold text-slate-200">Current password</Label><Input id="current-password" name="current" icon={LockKeyhole} type="password" autoComplete="current-password" className="h-11 border-[#30394a] bg-[#171e2c] text-white shadow-sm" required /></div>
+        <div><Label htmlFor="current-password" className="text-xs font-semibold text-slate-700">Current password</Label><Input id="current-password" name="current" icon={LockKeyhole} type="password" autoComplete="current-password" className="h-11 border-[#cbd5e1] bg-white text-[#14213c] shadow-sm" required /></div>
         <div>
-          <Label htmlFor="new-password" className="text-xs font-semibold text-slate-200">
+          <Label htmlFor="new-password" className="text-xs font-semibold text-slate-700">
             New password
           </Label>
           <Input
@@ -306,13 +270,13 @@ export function ResetPasswordPage() {
             icon={LockKeyhole}
             type="password"
             autoComplete="new-password"
-            className="h-11 border-[#30394a] bg-[#171e2c] text-white shadow-sm"
+            className="h-11 border-[#cbd5e1] bg-white text-[#14213c] shadow-sm"
             required
             minLength={12}
           />
         </div>
         <div>
-          <Label htmlFor="confirm-password" className="text-xs font-semibold text-slate-200">
+          <Label htmlFor="confirm-password" className="text-xs font-semibold text-slate-700">
             Confirm new password
           </Label>
           <Input
@@ -321,12 +285,12 @@ export function ResetPasswordPage() {
             icon={LockKeyhole}
             type="password"
             autoComplete="new-password"
-            className="h-11 border-[#30394a] bg-[#171e2c] text-white shadow-sm"
+            className="h-11 border-[#cbd5e1] bg-white text-[#14213c] shadow-sm"
             required
           />
         </div>
         {error && <div className="text-sm text-destructive">{error}</div>}
-        <Button className="h-11 w-full shadow-lg shadow-primary/20">
+        <Button className="h-11 w-full bg-[#0F43B0] text-white hover:bg-[#0D1C57]">
           Update password
         </Button>
       </form>

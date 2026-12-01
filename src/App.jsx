@@ -21,6 +21,7 @@ const DashboardPage = lazyNamed(
   () => import("./pages/dashboard"),
   "DashboardPage",
 )
+const LandingPage = lazyNamed(() => import("./pages/landing"), "LandingPage")
 const AssetsPage = lazyNamed(() => import("./pages/assets"), "AssetsPage")
 const AssetDetailPage = lazyNamed(
   () => import("./pages/assets"),
@@ -94,7 +95,9 @@ export const useApp = () => useContext(AppContext)
 function AppProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem("uams-session")
-    return localStorage.getItem("uams-token") && saved ? JSON.parse(saved) : null
+    return localStorage.getItem("uams-token") && saved
+      ? JSON.parse(saved)
+      : null
   })
   const [theme, setTheme] = useState(
     () => localStorage.getItem("uams-theme") || "light",
@@ -143,11 +146,17 @@ function AppProvider({ children }) {
     if (!localStorage.getItem("uams-token")) return
     let active = true
     setDataLoading(true)
-    uamsService.me()
+    uamsService
+      .me()
       .then(async (currentUser) => {
         if (!active) return
         const role = ROLE_DEFINITIONS[currentUser.roleKey]
-        const normalizedUser = { ...currentUser, ...(role ? { actions: role.actions, permissions: role.navigation } : {}) }
+        const normalizedUser = {
+          ...currentUser,
+          ...(role
+            ? { actions: role.actions, permissions: role.navigation }
+            : {}),
+        }
         setUser(normalizedUser)
         localStorage.setItem("uams-session", JSON.stringify(normalizedUser))
         try {
@@ -175,7 +184,9 @@ function AppProvider({ children }) {
         }
       })
       .finally(() => active && setDataLoading(false))
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [])
 
   const login = async (username, password) => {
@@ -183,7 +194,10 @@ function AppProvider({ children }) {
     localStorage.setItem("uams-token", result.token)
     const currentUser = mapApiUser(result.user)
     const role = ROLE_DEFINITIONS[currentUser.roleKey]
-    const normalizedUser = { ...currentUser, ...(role ? { actions: role.actions, permissions: role.navigation } : {}) }
+    const normalizedUser = {
+      ...currentUser,
+      ...(role ? { actions: role.actions, permissions: role.navigation } : {}),
+    }
     setUser(normalizedUser)
     localStorage.setItem("uams-session", JSON.stringify(normalizedUser))
     setDataLoading(true)
@@ -196,7 +210,9 @@ function AppProvider({ children }) {
         setAssets([])
         setApiError("")
       } else setApiError(error.message)
-    } finally { setDataLoading(false) }
+    } finally {
+      setDataLoading(false)
+    }
     return normalizedUser
   }
   const logout = async () => {
@@ -379,7 +395,7 @@ export default function App() {
     <BrowserRouter>
       <AppProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<PasswordChangeRoute />} />
@@ -466,7 +482,10 @@ export default function App() {
               path="/finance"
               element={<Navigate to="/depreciation" replace />}
             />
-            <Route path="/reports" element={permit("assets", <ReportsPage />)} />
+            <Route
+              path="/reports"
+              element={permit("assets", <ReportsPage />)}
+            />
             <Route path="/users" element={permit("admin", <AdminPage />)} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
